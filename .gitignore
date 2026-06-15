@@ -1,0 +1,26 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# env — 키는 절대 커밋 금지
+.env
+.env.local
+.env*.local
+
+# internal workspace (harness 산출물·테스트 아티팩트·로그)
+/_workspace/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

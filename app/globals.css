@@ -1,0 +1,492 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   globals.css — 화면 디자인 시스템 + 인쇄 전용 스타일(04_print_layout §5)
+   색/토큰은 아이용 화면(따뜻·큰 버튼)과 인쇄(흑백 A4)를 분리해 정의한다.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* 화면용 색 (아이 친화) */
+  --brand: #2f6df6;
+  --brand-dark: #1f54cc;
+  --brand-soft: #eaf1ff;
+  --ink: #1d2433;
+  --muted: #6b7384;
+  --line: #e2e6ee;
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --ok: #1f9d5c;
+  --warn: #d98a00;
+  --warn-soft: #fff6e5;
+  --danger: #d64545;
+  --danger-soft: #fdeeee;
+  --radius: 16px;
+  --shadow: 0 2px 12px rgba(20, 35, 70, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 화면 공통 레이아웃 */
+.screen {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 18px 64px;
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 18px;
+}
+
+.app-bar h1,
+.app-bar .brand {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* 큰 버튼 (아이용) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 16px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: transform 0.05s ease, background 0.15s ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+.btn-secondary {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-block {
+  width: 100%;
+}
+.btn-lg {
+  padding: 22px 24px;
+  font-size: 19px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-row .btn {
+  flex: 1 1 0;
+  min-width: 130px;
+}
+
+/* 카드 */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card + .card {
+  margin-top: 14px;
+}
+
+/* 배지 (학년대) */
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  background: #eef1f6;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 안내 박스 */
+.notice {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.notice-warn {
+  background: var(--warn-soft);
+  color: #8a5a00;
+}
+.notice-danger {
+  background: var(--danger-soft);
+  color: #a52a2a;
+}
+.notice-info {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+/* 단계 번호 원 (화면) */
+.step-num-screen {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.center {
+  text-align: center;
+}
+
+/* 스피너 */
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--brand-soft);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 수식 블록(화면) — KaTeX 실제 렌더. font-family 는 KaTeX 가 직접 지정하므로 덮어쓰지 않는다. */
+.math-inline {
+  /* KaTeX 인라인 수식 래퍼. 폰트/스타일은 .katex 내부에서 결정. */
+}
+.math-block {
+  display: block;
+  margin: 6px 0;
+  padding: 8px 12px;
+  background: #f3f6fb;
+  border-radius: 8px;
+  font-size: 1.05em;
+  overflow-x: auto;
+}
+/* KaTeX 디스플레이 수식은 기본 큰 상하 여백을 가짐 → 래퍼 안에서 여백 정리 */
+.math-block .katex-display,
+.print-math-block .katex-display {
+  margin: 0;
+  text-align: left;
+}
+.math-block .katex-display > .katex,
+.print-math-block .katex-display > .katex {
+  text-align: left;
+}
+/* 파싱 실패 폴백(원문) 가독성 */
+.katex-error {
+  color: var(--danger);
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   인쇄 뷰 (04_print_layout §5) — 화면 미리보기와 동일 DOM, @media print 변환
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm;
+  margin: 16px auto;
+  box-sizing: border-box;
+  position: relative;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  color: #000;
+  line-height: 1.55;
+  font-size: 12pt;
+}
+
+/* 화면 미리보기에서 종이 느낌 */
+@media screen {
+  .print-stage {
+    background: #888;
+    padding: 24px 0;
+  }
+  .print-stage .page {
+    background: #fff;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.print-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 3px solid #000;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+.print-header .svc {
+  font-size: 16pt;
+  font-weight: 700;
+}
+.print-header .meta {
+  font-size: 10pt;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.print-footer {
+  position: absolute;
+  left: 18mm;
+  right: 18mm;
+  bottom: 10mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9pt;
+  color: #666;
+  border-top: 1px solid #999;
+  padding-top: 4px;
+}
+
+.print-section-title {
+  font-size: 13pt;
+  font-weight: 700;
+  border-bottom: 2px solid #000;
+  padding-bottom: 3px;
+  margin: 16px 0 10px;
+}
+.print-section-title:first-of-type {
+  margin-top: 0;
+}
+
+.problem-box {
+  border: 1px solid #999;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+
+.print-answer {
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.solution-step {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 10mm;
+}
+.solution-step:last-child {
+  margin-bottom: 0;
+}
+
+.keypoint-box {
+  background: #f5f5f5;
+  border: 1px solid #999;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 14px 0;
+}
+.keypoint-box .label {
+  font-weight: 700;
+  font-size: 10pt;
+  margin-bottom: 2px;
+}
+
+.misconception-box {
+  background: #fff;
+  border: 1px solid #999;
+  border-left: 4px solid #000;
+  padding: 8px 12px;
+  margin: 14px 0;
+}
+.misconception-box .label {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.misconception-box .row {
+  margin: 3px 0;
+}
+.misconception-box .row b {
+  display: inline-block;
+  min-width: 52px;
+}
+
+.name-line {
+  margin-top: 8px;
+  font-size: 11pt;
+}
+.name-line span {
+  display: inline-block;
+  border-bottom: 1px solid #999;
+  width: 130px;
+  margin: 0 16px 0 4px;
+}
+
+.problem-card {
+  margin: 0 0 8mm;
+}
+
+.write-line {
+  border-bottom: 1px dashed #999;
+  height: 9mm;
+}
+.answer-box {
+  border: 1px solid #999;
+}
+
+.badge {
+  border: 1px solid #000;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 600;
+  font-size: 10pt;
+  white-space: nowrap;
+}
+.target-label {
+  border: 1px solid #000;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 9pt;
+  white-space: nowrap;
+}
+
+.print-q-num,
+.print-step-num {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 11pt;
+}
+
+.print-math-block {
+  display: block;
+  margin: 4px 0;
+  text-align: left;
+  font-size: 12pt;
+}
+
+@media print {
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 12pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-stage {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .page {
+    margin: 0 auto;
+    box-shadow: none !important;
+    page-break-after: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+  .problem-card,
+  .solution-step,
+  .keypoint-box,
+  .misconception-box {
+    break-inside: avoid;
+  }
+  .answer-sheet {
+    break-before: page;
+  }
+  /* KaTeX 인쇄 보정: 분수선(border)·기호가 흑백 인쇄에서 누락되지 않도록 색 강제 적용,
+     수식이 페이지 사이에서 잘리지 않도록 처리. .no-print 으로 숨기지 않는다. */
+  .katex,
+  .katex * {
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .katex .frac-line {
+    border-bottom-color: #000 !important;
+  }
+  .katex-display,
+  .math-block,
+  .print-math-block {
+    break-inside: avoid;
+    overflow: visible !important;
+  }
+}
