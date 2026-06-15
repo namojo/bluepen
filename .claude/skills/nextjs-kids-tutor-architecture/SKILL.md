@@ -7,21 +7,22 @@ description: 아동 학습지 풀이 도우미 Next.js 웹앱의 프로젝트 �
 
 backend·frontend 엔지니어가 **같은 구조 규약**으로 코드를 쓰게 해 경계면 버그를 줄인다. 한 명이 정한 폴더에 다른 한 명이 못 찾는 일을 막는다.
 
+> **배포 아키텍처 (현행):** 서버 없는 **정적 사이트**로 GitHub Pages 배포(`output:'export'`, `basePath:'/bluepen'`, `trailingSlash:true`, `images.unoptimized`). 그래서 **API 라우트(route handler) 금지**(정적 export 불가) — Gemini 호출은 **브라우저에서 사용자 입력 키로 직접**(`lib/client/gemini-browser.ts`). 키는 localStorage(`bluepen.gemini_key`), 서버 env 없음. 동적 세그먼트(`[id]`)도 정적 export에선 못 쓰므로 **쿼리파라미터**(`/solution?id=`)로. `useSearchParams`는 Suspense로 감싼다. `public/.nojekyll` 필수(Pages가 `_next/` 서빙). 아래 "초기 서버형 구조"는 히스토리이며, 현행은 클라이언트 직접 호출이다.
+
 ## 스택
-- Next.js (App Router) + TypeScript
-- AI: **Gemini 3.5 flash** via `@google/generative-ai` (Claude API 아님)
-- 스타일: 프로젝트 시작 시 정함(Tailwind 권장). 인쇄는 `@media print`.
+- Next.js (App Router) + TypeScript, **정적 export**
+- AI: **Gemini 3.5 flash** via `@google/genai`(현행 SDK, 브라우저 직접 호출) — Claude API 아님. (구 `@google/generative-ai`는 deprecated)
+- 스타일: 인쇄는 `@media print`. 수식은 KaTeX.
 
 ## 폴더 구조 (규약)
 ```
 app/
-  page.tsx                  # 홈: 사진 업로드 진입
-  upload/                   # 업로드·인식 확인 화면
-  solution/[id]/            # 수준별 풀이·해설 보기
-  print/[id]/               # 인쇄 전용 뷰 (해설지/연습문제지)
-  api/
-    recognize/route.ts      # 이미지 → 문제 인식
-    solve/route.ts          # 문제 → 풀이 + 유사문제
+  page.tsx                  # 홈: 사진 업로드 진입 + ⚙️ 설정
+  upload/                   # 업로드·인식 확인 화면 (canvas 리사이즈)
+  solution/                 # 풀이·해설 (/solution?id= 쿼리파라미터)
+  print/                    # 인쇄 전용 뷰 (/print?id=)
+  settings/                 # Gemini API 키 입력/저장
+  # api/ 없음 — 정적 export. Gemini는 브라우저에서 직접.
 components/
   upload/                   # 업로더, 카메라
   solution/                 # 단계별 풀이 렌더러
